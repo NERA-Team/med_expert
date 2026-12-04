@@ -20,7 +20,7 @@ const router = useRoute();
     
 
 </template>
-
+    
 <style scoped>
 
     section {

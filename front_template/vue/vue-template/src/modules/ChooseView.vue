@@ -11,7 +11,9 @@
 <template>
     <main>
 
-        <section class="search"></section>
+        <section class="search">
+            <input type="text">
+        </section>
 
         <section class="sections">
 
@@ -100,6 +102,9 @@
     .search {
         height: 20%;
         width: 60%;
+        
+        border: 0.25vh solid rgba(128, 128, 128, 0.4);
+        border-radius: 1.5vh;
     }
 
     .sections {
