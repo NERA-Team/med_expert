@@ -380,7 +380,7 @@ onMounted(async () => {
 }
 
 .names strong {
-  font-size: clamp(12px, 3.4vw, 16px);
+  font-size: clamp(16px, 4vw, 20px);
   font-weight: 700;
 }
 
