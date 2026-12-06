@@ -1,15 +1,32 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue';
 import { getMedicines } from '../data/medicines';
+import byGlobalIcon from '../media/svg/byGlobal.svg';
+import byGroupIcon from '../media/svg/byGroup.svg';
+import byTorgIcon from '../media/svg/byTorg.svg';
 
 const modes = [
-  { id: 'group', label: 'По группе', field: 'group' },
+  {
+    id: 'group',
+    label: 'По группе',
+    field: 'group',
+    icon: byGroupIcon,
+    placeholder: 'Поиск по группе',
+  },
   {
     id: 'international',
     label: 'По международному названию',
     field: 'activeSubstance',
+    icon: byGlobalIcon,
+    placeholder: 'Поиск по названию препарата',
   },
-  { id: 'trade', label: 'По торговому названию', field: 'tradeName' },
+  {
+    id: 'trade',
+    label: 'По торговому названию',
+    field: 'tradeName',
+    icon: byTorgIcon,
+    placeholder: 'Поиск по торговому названию',
+  },
 ];
 
 const activeMode = ref('international');
@@ -128,42 +145,12 @@ onMounted(async () => {
         v-for="mode in modes"
         :key="mode.id"
         class="mode"
-        :class="{ 'mode--active': activeMode === mode.id }"
+        :class="[mode.id, { active: activeMode === mode.id }]"
         type="button"
         :aria-pressed="activeMode === mode.id"
         @click="activeMode = mode.id"
       >
-        <svg
-          v-if="mode.id === 'group'"
-          class="mode__icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path d="M6 2.75h8l4 4v14.5H6z" />
-          <path d="M14 2.75v4h4M9 12h6M9 16h6" />
-        </svg>
-        <svg
-          v-else-if="mode.id === 'international'"
-          class="mode__icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-        >
-          <circle cx="12" cy="12" r="9.25" />
-          <path
-            d="M2.9 12h18.2M12 2.75c2.35 2.5 3.55 5.58 3.55 9.25S14.35 18.75 12 21.25C9.65 18.75 8.45 15.67 8.45 12S9.65 5.25 12 2.75Z"
-          />
-        </svg>
-        <svg
-          v-else
-          class="mode__icon"
-          viewBox="0 0 24 24"
-          fill="none"
-          aria-hidden="true"
-        >
-          <path d="M3 8h18M5 8l7-4 7 4M5 20h14M7 8v9M12 8v9M17 8v9" />
-        </svg>
+        <img class="icon" :src="mode.icon" alt="" aria-hidden="true" />
         <span>{{ mode.label }}</span>
       </button>
     </nav>
@@ -173,7 +160,7 @@ onMounted(async () => {
       <input
         v-model="searchQuery"
         type="search"
-        :placeholder="`Поиск ${selectedMode.id === 'group' ? 'по группе' : selectedMode.id === 'trade' ? 'по торговому названию' : 'по названию препарата'}`"
+        :placeholder="selectedMode.placeholder"
         aria-label="Поиск лекарств"
       />
     </label>
@@ -192,49 +179,40 @@ onMounted(async () => {
       <section
         v-for="[letter, entries] in groupedMedicines"
         :key="letter"
-        class="letter-group"
+        class="group"
       >
-        <h2 class="letter">{{ letter }}</h2>
+        <h2>{{ letter }}</h2>
         <article
           v-for="medicine in entries"
           :key="medicine.id"
           class="medicine"
         >
           <button
-            class="medicine__toggle"
+            class="item"
             type="button"
             :aria-expanded="selectedMedicineId === medicine.id"
             @click="toggleMedicine(medicine.id)"
           >
-            <span class="medicine__names">
-              <span class="medicine__name">
-                {{ medicine.name }}
-              </span>
-              <span
-                v-if="getSecondaryName(medicine)"
-                class="medicine__secondary"
-              >
+            <span class="names">
+              <strong>{{ medicine.name }}</strong>
+              <small v-if="getSecondaryName(medicine)">
                 {{ getSecondaryName(medicine) }}
-              </span>
+              </small>
             </span>
             <span
-              class="medicine__arrow"
-              :class="{
-                'medicine__arrow--open': selectedMedicineId === medicine.id,
-              }"
-              aria-hidden="true"
-            ></span>
+              class="arrow"
+              :class="{ open: selectedMedicineId === medicine.id }"
+            >
+              <img src="../media/svg/section.svg" alt="" />
+            </span>
           </button>
-          <section
-            v-if="selectedMedicineId === medicine.id"
-            class="medicine__details"
-          >
+          <section v-if="selectedMedicineId === medicine.id" class="details">
             <section
               v-for="product in medicine.products"
               :key="product.id"
-              class="medicine__variant"
+              class="variant"
             >
-              <p class="medicine__variant-name">
+              <p class="variant-name">
                 {{ product.tradeName }} — {{ product.dosageForm }}
               </p>
               <dl>
@@ -297,20 +275,25 @@ onMounted(async () => {
   cursor: pointer;
 }
 
-.mode--active {
+.mode.active {
   background: #0f766e;
   color: white;
 }
 
-.mode__icon {
+.icon {
   width: 7vw;
   height: 7vw;
   max-width: 28px;
   max-height: 28px;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.5;
+}
+
+.mode.group:not(.active) .icon {
+  filter: brightness(0);
+}
+
+.mode.international.active .icon,
+.mode.trade.active .icon {
+  filter: brightness(0) invert(1);
 }
 
 .search {
@@ -351,15 +334,16 @@ onMounted(async () => {
 }
 
 .results {
+  flex: 1;
   min-height: 0;
   overflow-y: auto;
 }
 
-.letter-group + .letter-group {
+.group + .group {
   margin-top: 1.5vh;
 }
 
-.letter {
+.group h2 {
   margin: 0;
   padding: 0 1.5vw 1vh;
   border-bottom: 1px solid #c4c4c4;
@@ -370,7 +354,11 @@ onMounted(async () => {
   border-bottom: 1px solid #c4c4c4;
 }
 
-.medicine__toggle {
+.medicine:hover > .arrow {
+  transform: scale(1.1);
+}   
+
+.item {
   width: 100%;
   min-height: 6.5vh;
   padding: 1.2vh 3vw 1.2vh 6vw;
@@ -385,66 +373,69 @@ onMounted(async () => {
   cursor: pointer;
 }
 
-.medicine__names {
+.names {
   display: flex;
   flex-direction: column;
   gap: 0.4vh;
 }
 
-.medicine__name {
+.names strong {
   font-size: clamp(12px, 3.4vw, 16px);
   font-weight: 700;
 }
 
-.medicine__secondary {
+.names small {
   color: #777;
   font-size: clamp(10px, 2.8vw, 13px);
 }
 
-.medicine__arrow {
-  width: 0;
-  height: 0;
+.arrow {
   flex: 0 0 auto;
-  border-top: 1.6vw solid transparent;
-  border-bottom: 1.6vw solid transparent;
-  border-left: 1.8vw solid #0f766e;
-  transition: transform 150ms ease;
+  transition: transform 135ms ease-in-out;
 }
 
-.medicine__arrow--open {
+.arrow img {
+  display: block;
+  width: 2.5vw;
+  height: 4vw;
+  max-width: 10px;
+  max-height: 14px;
+}
+
+.arrow.open {
   transform: rotate(90deg);
 }
 
-.medicine__details {
+.details {
   margin: 0;
   padding: 0.5vh 6vw 2vh;
   font-size: clamp(11px, 3vw, 14px);
 }
 
-.medicine__details dl {
+.details dl {
   margin: 0;
 }
 
-.medicine__details div + div {
+.details div + div {
   margin-top: 1vh;
 }
 
-.medicine__variant + .medicine__variant {
+.variant + .variant {
   margin-top: 2vh;
   padding-top: 1.5vh;
   border-top: 1px solid #ddd;
 }
 
-.medicine__variant-name {
+.variant-name {
   margin: 0 0 1vh;
   font-weight: 700;
 }
 
-.medicine__details dt {
+.details dt {
   color: #777;
 }
 
-.medicine__details dd {
+.details dd {
   margin: 0.3vh 0 0;
   line-height: 1.4;
 }
