@@ -2,10 +2,6 @@
 <template>
     <main>
 
-        <section class="search">
-            <input type="text">
-        </section>
-
         <section class="sections">
 
             <router-link to="/cures" class="routes">
