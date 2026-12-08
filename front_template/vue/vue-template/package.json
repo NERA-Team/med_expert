@@ -18,7 +18,9 @@
     "release": "electron-forge release",
     "lint": "oxlint && oxfmt --check",
     "lint:fix": "oxlint --fix && oxfmt --write",
-    "build:android": "vite build --config vite.android.config.mjs"
+    "build:android": "vite build --config vite.android.config.mjs",
+    "sync:android": "npm run build:android && npx cap sync android",
+    "open:android": "npx cap open android"
   },
   "devDependencies": {
     "@capacitor/cli": "^9.1.0",
