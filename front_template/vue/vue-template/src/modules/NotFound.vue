@@ -9,7 +9,7 @@
 
     </section>
     <section><h2>Кажется, такой страницы нет!</h2>
-    <p>Вернемся на <router-link to="/" class="pp">главную страницу?</router-link></p></section>
+    <p>Вернёмся на <router-link to="/" class="pp">главную страницу?</router-link></p></section>
     
 
 </template>
@@ -36,8 +36,24 @@
 
     * {
         font-family: Arial, Helvetica, sans-serif;
-        font-size: 4vw;
         color: black;
+    }
+
+    h1 {
+        font-size: clamp(1.75rem, 8vw, 2.5rem);
+        line-height: 1.1;
+    }
+
+    h2 {
+        font-size: clamp(1.125rem, 5vw, 1.5rem);
+        line-height: 1.2;
+        text-align: center;
+    }
+
+    p {
+        font-size: clamp(0.875rem, 4vw, 1.125rem);
+        line-height: 1.35;
+        text-align: center;
     }
 
     p > .pp {

@@ -49,7 +49,8 @@ const page = '/'
   }
 
   nav > h1 {
-    font-size: 4vw;
+    font-size: clamp(1.125rem, 4vw, 1.5rem);
+    line-height: 1.15;
 
     font-family: Arial, Helvetica, sans-serif;
     color: white;

@@ -98,7 +98,7 @@ function getSecondaryName(medicine) {
     const visibleNames = tradeNames.slice(0, 2).join(', ');
 
     return tradeNames.length > 2
-      ? `${visibleNames} и еще ${tradeNames.length - 2}`
+      ? `${visibleNames} и ещё ${tradeNames.length - 2}`
       : visibleNames;
   }
 
@@ -268,7 +268,7 @@ onMounted(async () => {
   align-items: center;
   justify-content: center;
   gap: 0.7vh;
-  font-size: clamp(9px, 2.4vw, 13px);
+  font-size: clamp(0.6875rem, 3vw, 0.8125rem);
   font-weight: 700;
   line-height: 1.15;
   text-align: center;
@@ -325,7 +325,7 @@ onMounted(async () => {
   background: transparent;
   color: #333;
   font: inherit;
-  font-size: clamp(11px, 3vw, 15px);
+  font-size: clamp(0.8125rem, 3.5vw, 0.9375rem);
 }
 
 .search input::placeholder {
@@ -347,7 +347,7 @@ onMounted(async () => {
   margin: 0;
   padding: 0 1.5vw 1vh;
   border-bottom: 1px solid #c4c4c4;
-  font-size: clamp(22px, 7vw, 32px);
+  font-size: clamp(1.375rem, 7vw, 2rem);
 }
 
 .medicine {
@@ -380,13 +380,13 @@ onMounted(async () => {
 }
 
 .names strong {
-  font-size: clamp(16px, 4vw, 20px);
+  font-size: clamp(1rem, 4.5vw, 1.25rem);
   font-weight: 700;
 }
 
 .names small {
   color: #777;
-  font-size: clamp(10px, 2.8vw, 13px);
+  font-size: clamp(0.6875rem, 3.2vw, 0.8125rem);
 }
 
 .arrow {
@@ -409,7 +409,7 @@ onMounted(async () => {
 .details {
   margin: 0;
   padding: 0.5vh 6vw 2vh;
-  font-size: clamp(11px, 3vw, 14px);
+  font-size: clamp(0.75rem, 3.5vw, 0.875rem);
 }
 
 .details dl {
@@ -443,7 +443,7 @@ onMounted(async () => {
 .state {
   margin: 1vh 0;
   color: #777;
-  font-size: clamp(13px, 3.5vw, 16px);
+  font-size: clamp(0.8125rem, 3.8vw, 1rem);
   text-align: center;
 }
 

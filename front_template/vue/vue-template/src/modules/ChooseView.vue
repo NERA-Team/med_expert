@@ -29,7 +29,7 @@
                     <section>
 
                         <h2>Калькулятор</h2>
-                        <p>Расчет дозы по весу и возрасту ребенка</p>
+                        <p>Расчёт дозы по весу и возрасту ребёнка</p>
 
                     </section>
 
@@ -140,13 +140,15 @@
 
     section > h2 {
         color: rgba(0, 0, 0, 0.8);
-        font-size: 2.5vw;
+        font-size: clamp(1.125rem, 4.5vw, 1.375rem);
+        line-height: 1.2;
         font-weight: 800;
     }
 
     section > p {
         color: #c4c4c4;
-        font-size: 2vw;
+        font-size: clamp(0.8125rem, 3.5vw, 1rem);
+        line-height: 1.35;
     }
 
     .icon {
@@ -169,5 +171,12 @@
         justify-content: center;
         align-items: center;
         text-align: center;
+    }
+
+    footer h4 {
+        max-width: 92%;
+        margin: 0.5rem auto;
+        font-size: clamp(0.625rem, 2.5vw, 0.75rem);
+        line-height: 1.35;
     }
 </style>

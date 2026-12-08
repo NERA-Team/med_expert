@@ -7,7 +7,7 @@ import CuresView from './modules/CuresView.vue'
 
 const routes = [
 
-    { path: '/', component: ChooseView, meta: { title: 'Справочник педиатора' } },
+    { path: '/', component: ChooseView, meta: { title: 'Справочник педиатра' } },
     { path: '/cures', component: CuresView, meta: { title: 'Лекарства' } },
 
 
