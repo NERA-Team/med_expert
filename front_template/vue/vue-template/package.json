@@ -18,7 +18,7 @@
     "release": "electron-forge release",
     "lint": "oxlint && oxfmt --check",
     "lint:fix": "oxlint --fix && oxfmt --write",
-    "build:android": "vite build --config vite.android.config.mjs"
+    "build:android": "vite build --config vite.android.config.mjs && npx cap sync android"
   },
   "devDependencies": {
     "@capacitor/cli": "^9.1.0",
@@ -39,6 +39,7 @@
     "vite": "^8.3.8"
   },
   "dependencies": {
+    "@capacitor-community/sqlite": "^8.1.1",
     "@capacitor/android": "^9.1.0",
     "@capacitor/core": "^9.1.0",
     "electron-squirrel-startup": "^1.0.1",
