@@ -66,8 +66,8 @@
 
         
         <section>
-            <router-link to="/about"></router-link>
-            <router-link to="/contacts"></router-link>
+            <router-link class="footer_url" to="/about">О справочнике</router-link>
+            <router-link class="footer_url" to="/contacts">Контакты</router-link>
         </section>
 
     </footer>
@@ -168,7 +168,7 @@
         display: flex;
         flex-direction: column;
 
-        justify-content: center;
+        justify-content: space-around;
         align-items: center;
         text-align: center;
     }
@@ -176,7 +176,21 @@
     footer h4 {
         max-width: 92%;
         margin: 0.5rem auto;
-        font-size: clamp(0.625rem, 2.5vw, 0.75rem);
+        font-size: clamp(0.825rem, 2.75vw, 0.95rem);
         line-height: 1.35;
+        color: rgba(0, 0, 0, 0.35)
+    }
+
+    .footer_url {
+        color: #0F766E;
+        font-size: clamp(0.825rem, 2.75vw, 0.95rem);
+        line-height: 1.35;
+        text-decoration: none;
+        margin: 0.25rem;
+    }
+    footer > section {
+        width: 100%;
+        display: flex;
+        justify-content: flex-end;
     }
 </style>
