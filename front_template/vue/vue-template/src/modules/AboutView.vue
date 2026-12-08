@@ -32,6 +32,7 @@
 <style scoped>
 
     .about {
+        box-sizing: border-box;
         display: flex;
         flex-direction: column;
 
@@ -39,26 +40,28 @@
         justify-content: center;
 
         width: 100%;
-        height: 60vh;
+        min-height: 60vh;
+        padding: 1rem 0;
+        gap: 1rem;
     }
 
     .about article {
+        box-sizing: border-box;
         display: flex;
         flex-direction: column;
 
-        align-items: left;
+        align-items: flex-start;
         justify-content: center;
 
-        width: 80%;
-        height: 20vh;
+        width: min(80%, 48rem);
+        min-height: 20vh;
 
         text-align: left;
 
         border: 0.25vh solid rgba(128, 128, 128, 0.4);
         border-radius: 1.5vh;
         
-        margin: 1.5vh 0;
-        padding: 1.5vh 2.5vh;
+        padding: 1rem;
     }
 
     article > h2 {

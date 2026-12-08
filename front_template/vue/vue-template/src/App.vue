@@ -22,8 +22,10 @@ const title = computed(() => route.meta.title ?? 'Справочник педи�
 <style scoped>
   
   header {
-    width: 100vw;
+    box-sizing: border-box;
+    width: 100%;
     min-height: 15vh;
+    padding: 0.75rem 1rem;
     background-color: #0F766E;
     display: flex;
     align-items: center;
@@ -31,24 +33,25 @@ const title = computed(() => route.meta.title ?? 'Справочник педи�
   }
 
   header > nav {
-    width: 50%;
-    height: 100%;
-
+    width: 100%;
     display: inline-flex;
-
     align-items: center;
     justify-content: flex-start;
-    margin-left: 5rem;
+    gap: 1rem;
+  }
+
+  nav > a {
+    flex-shrink: 0;
   }
 
   nav > h1 {
     font-size: clamp(1.125rem, 4vw, 1.5rem);
     line-height: 1.15;
-
     font-family: Arial, Helvetica, sans-serif;
     color: white;
-
-    margin-left: 1.5rem;
+    min-width: 0;
+    margin: 0;
+    overflow-wrap: anywhere;
   }
   
   .Icon {
@@ -73,7 +76,7 @@ const title = computed(() => route.meta.title ?? 'Справочник педи�
   }
 
   main {
-    width: 100vw;
+    width: 100%;
     min-height: 85vh;
   }
 </style>

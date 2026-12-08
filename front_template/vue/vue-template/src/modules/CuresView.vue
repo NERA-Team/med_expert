@@ -257,7 +257,7 @@ onMounted(async () => {
 
 .mode {
   min-width: 0;
-  min-height: 9vh;
+  min-height: 48px;
   padding: 1vh 1vw;
   border: 0.6vw solid #0f766e;
   border-radius: 2.5vw;
@@ -301,7 +301,7 @@ onMounted(async () => {
   align-self: center;
   width: 84%;
   height: 4.5vh;
-  min-height: 32px;
+  min-height: 44px;
   padding: 0 2.5vw;
   border: 1px solid #c4c4c4;
   border-radius: 2vw;
@@ -359,8 +359,9 @@ onMounted(async () => {
 }   
 
 .item {
+  box-sizing: border-box;
   width: 100%;
-  min-height: 6.5vh;
+  min-height: 48px;
   padding: 1.2vh 3vw 1.2vh 6vw;
   border: 0;
   background: white;

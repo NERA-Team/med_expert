@@ -76,7 +76,7 @@
 <style scoped>
 
     main {
-        width: 100vw;
+        width: 100%;
         height: 70vh;
         display: flex;
 
@@ -110,6 +110,7 @@
 
     .routes {
 
+        box-sizing: border-box;
         height: 30%;
         width: 100%;
 
