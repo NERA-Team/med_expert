@@ -9,6 +9,7 @@ const modes = [
   {
     id: 'group',
     label: 'По группе',
+    shortLabel: 'Группа',
     field: 'group',
     icon: byGroupIcon,
     placeholder: 'Поиск по группе',
@@ -16,6 +17,7 @@ const modes = [
   {
     id: 'international',
     label: 'По международному названию',
+    shortLabel: 'МНН',
     field: 'activeSubstance',
     icon: byGlobalIcon,
     placeholder: 'Поиск по названию препарата',
@@ -23,6 +25,7 @@ const modes = [
   {
     id: 'trade',
     label: 'По торговому названию',
+    shortLabel: 'Торговое',
     field: 'tradeName',
     icon: byTorgIcon,
     placeholder: 'Поиск по торговому названию',
@@ -148,10 +151,12 @@ onMounted(async () => {
         :class="[mode.id, { active: activeMode === mode.id }]"
         type="button"
         :aria-pressed="activeMode === mode.id"
+        :aria-label="mode.label"
         @click="activeMode = mode.id"
       >
         <img class="icon" :src="mode.icon" alt="" aria-hidden="true" />
-        <span>{{ mode.label }}</span>
+        <span class="mode-label-full">{{ mode.label }}</span>
+        <span class="mode-label-short">{{ mode.shortLabel }}</span>
       </button>
     </nav>
 
@@ -242,9 +247,11 @@ onMounted(async () => {
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  gap: 2.5vh;
-  height: 85vh;
-  padding: 2.5vh 4vw 3vh;
+  gap: 1rem;
+  height: calc(100vh - 5rem);
+  height: calc(100dvh - 5rem);
+  min-height: 0;
+  padding: 1rem clamp(1rem, 4vw, 1.5rem);
   color: #333;
   font-family: Arial, Helvetica, sans-serif;
 }
@@ -252,27 +259,31 @@ onMounted(async () => {
 .modes {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 3vw;
+  gap: 0.5rem;
 }
 
 .mode {
   min-width: 0;
-  min-height: 48px;
-  padding: 1vh 1vw;
-  border: 0.6vw solid #0f766e;
-  border-radius: 2.5vw;
+  min-height: 5.5rem;
+  padding: 0.5rem 0.25rem;
+  border: 2px solid #0f766e;
+  border-radius: 0.875rem;
   background: white;
   color: #222;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.7vh;
-  font-size: clamp(0.6875rem, 3vw, 0.8125rem);
+  gap: 0.375rem;
+  font-size: clamp(0.875rem, 3.8vw, 1rem);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.2;
   text-align: center;
   cursor: pointer;
+}
+
+.mode-label-short {
+  display: none;
 }
 
 .mode.active {
@@ -281,10 +292,8 @@ onMounted(async () => {
 }
 
 .icon {
-  width: 7vw;
-  height: 7vw;
-  max-width: 28px;
-  max-height: 28px;
+  width: 1.625rem;
+  height: 1.625rem;
 }
 
 .mode.group:not(.active) .icon {
@@ -299,22 +308,20 @@ onMounted(async () => {
 .search {
   box-sizing: border-box;
   align-self: center;
-  width: 84%;
-  height: 4.5vh;
-  min-height: 44px;
-  padding: 0 2.5vw;
+  width: 100%;
+  height: 3.25rem;
+  min-height: 3.25rem;
+  padding: 0 0.875rem;
   border: 1px solid #c4c4c4;
-  border-radius: 2vw;
+  border-radius: 0.875rem;
   display: flex;
   align-items: center;
-  gap: 1.5vw;
+  gap: 0.625rem;
 }
 
 .search img {
-  width: 4vw;
-  height: 4vw;
-  max-width: 16px;
-  max-height: 18px;
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 .search input {
@@ -325,7 +332,7 @@ onMounted(async () => {
   background: transparent;
   color: #333;
   font: inherit;
-  font-size: clamp(0.8125rem, 3.5vw, 0.9375rem);
+  font-size: 1rem;
 }
 
 .search input::placeholder {
@@ -337,17 +344,18 @@ onMounted(async () => {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .group + .group {
-  margin-top: 1.5vh;
+  margin-top: 1rem;
 }
 
 .group h2 {
   margin: 0;
-  padding: 0 1.5vw 1vh;
+  padding: 0 0.5rem 0.5rem;
   border-bottom: 1px solid #c4c4c4;
-  font-size: clamp(1.375rem, 7vw, 2rem);
+  font-size: clamp(1.5rem, 7vw, 2rem);
 }
 
 .medicine {
@@ -356,20 +364,20 @@ onMounted(async () => {
 
 .medicine:hover > .arrow {
   transform: scale(1.1);
-}   
+}
 
 .item {
   box-sizing: border-box;
   width: 100%;
-  min-height: 48px;
-  padding: 1.2vh 3vw 1.2vh 6vw;
+  min-height: 4rem;
+  padding: 0.75rem;
   border: 0;
   background: white;
   color: #333;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 3vw;
+  gap: 0.75rem;
   text-align: left;
   cursor: pointer;
 }
@@ -377,17 +385,19 @@ onMounted(async () => {
 .names {
   display: flex;
   flex-direction: column;
-  gap: 0.4vh;
+  gap: 0.25rem;
 }
 
 .names strong {
-  font-size: clamp(1rem, 4.5vw, 1.25rem);
+  font-size: clamp(1.125rem, 4.8vw, 1.375rem);
   font-weight: 700;
+  line-height: 1.3;
 }
 
 .names small {
   color: #777;
-  font-size: clamp(0.6875rem, 3.2vw, 0.8125rem);
+  font-size: 0.9375rem;
+  line-height: 1.35;
 }
 
 .arrow {
@@ -397,10 +407,8 @@ onMounted(async () => {
 
 .arrow img {
   display: block;
-  width: 2.5vw;
-  height: 4vw;
-  max-width: 10px;
-  max-height: 14px;
+  width: 0.75rem;
+  height: 1rem;
 }
 
 .arrow.open {
@@ -409,8 +417,9 @@ onMounted(async () => {
 
 .details {
   margin: 0;
-  padding: 0.5vh 6vw 2vh;
-  font-size: clamp(0.75rem, 3.5vw, 0.875rem);
+  padding: 0.5rem 0.75rem 1rem;
+  font-size: 1rem;
+  line-height: 1.45;
 }
 
 .details dl {
@@ -418,17 +427,17 @@ onMounted(async () => {
 }
 
 .details div + div {
-  margin-top: 1vh;
+  margin-top: 0.75rem;
 }
 
 .variant + .variant {
-  margin-top: 2vh;
-  padding-top: 1.5vh;
+  margin-top: 1rem;
+  padding-top: 0.75rem;
   border-top: 1px solid #ddd;
 }
 
 .variant-name {
-  margin: 0 0 1vh;
+  margin: 0 0 0.5rem;
   font-weight: 700;
 }
 
@@ -437,18 +446,38 @@ onMounted(async () => {
 }
 
 .details dd {
-  margin: 0.3vh 0 0;
+  margin: 0.25rem 0 0;
   line-height: 1.4;
 }
 
 .state {
-  margin: 1vh 0;
+  margin: 0.5rem 0;
   color: #777;
-  font-size: clamp(0.8125rem, 3.8vw, 1rem);
+  font-size: 1rem;
   text-align: center;
 }
 
 .state--error {
   color: #b42318;
+}
+
+@media (max-width: 360px) {
+  .cures {
+    gap: 0.75rem;
+    padding: 0.75rem;
+  }
+
+  .mode {
+    min-height: 4.5rem;
+    font-size: 0.9375rem;
+  }
+
+  .mode-label-full {
+    display: none;
+  }
+
+  .mode-label-short {
+    display: inline;
+  }
 }
 </style>

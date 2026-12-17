@@ -9,7 +9,12 @@ const title = computed(() => route.meta.title ?? 'Справочник педи�
 <template>
   <header>
     <nav>
-      <router-link v-if="route.path !== '/'" to="/" class="back" aria-label="Назад">
+      <router-link
+        v-if="route.path !== '/'"
+        to="/"
+        class="back"
+        aria-label="Назад"
+      >
         <div class="BackIcon" aria-hidden="true"></div>
       </router-link>
       <router-link v-else to="/"><div class="Icon"></div></router-link>
@@ -20,71 +25,69 @@ const title = computed(() => route.meta.title ?? 'Справочник педи�
 </template>
 
 <style scoped>
-  
-  header {
-    box-sizing: border-box;
-    width: 100%;
-    min-height: 15vh;
-    padding: 0.75rem 1rem;
-    background-color: #0F766E;
-    display: flex;
-    align-items: center;
-    justify-content: flex-start;
-  }
+header {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 5rem;
+  min-height: clamp(5rem, 12dvh, 6.5rem);
+  padding: 0.75rem clamp(1rem, 4vw, 1.5rem);
+  background-color: #0f766e;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
 
-  header > nav {
-    width: 100%;
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 1rem;
-  }
+header > nav {
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.875rem;
+}
 
-  nav > a {
-    flex-shrink: 0;
-  }
+nav > a {
+  flex-shrink: 0;
+}
 
-  nav > h1 {
-    font-size: clamp(1.125rem, 4vw, 1.5rem);
-    line-height: 1.15;
-    font-family: Arial, Helvetica, sans-serif;
-    color: white;
-    min-width: 0;
-    margin: 0;
-    overflow-wrap: anywhere;
-  }
-  
-  .Icon {
-    width: 8.5vw;
-    height: 8.5vh;
+nav > h1 {
+  font-size: clamp(1.25rem, 5vw, 1.75rem);
+  line-height: 1.2;
+  color: white;
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
 
-    background-image: url("./media/svg/logo.svg");
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
-  }
+.Icon {
+  width: 3rem;
+  height: 3rem;
 
-  .back {
-    width: 8.5vw;
-    height: 8.5vh;
-    
-    background-image: url("./media/svg/back.svg");
-    background-size: contain;
-    background-position: center;
-    background-repeat: no-repeat;
+  background-image: url('./media/svg/logo.svg');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
 
-  }
+.back {
+  display: block;
+  width: 3rem;
+  height: 3rem;
 
-  main {
-    width: 100%;
-    min-height: 85vh;
-  }
+  background-image: url('./media/svg/back.svg');
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+main {
+  width: 100%;
+  min-height: calc(100vh - 5rem);
+  min-height: calc(100dvh - 5rem);
+}
 </style>
 
 <style>
-
-    .main {
-        width: 100%;
-    }
-
+.main {
+  width: 100%;
+}
 </style>
