@@ -1,142 +1,143 @@
 <template>
-  <main>
-    <section class="sections">
-      <router-link to="/cures" class="routes">
-        <section class="route">
-          <img class="icon" src="../media/svg/pill.svg" alt="Лекарства" />
+  <div class="home-page">
+    <main class="home-content">
+      <section class="sections">
+        <router-link to="/cures" class="routes">
+          <section class="route">
+            <img class="icon" src="../media/svg/pill.svg" alt="" />
 
-          <section>
-            <h2>Лекарства</h2>
-            <p>
-              Поиск препаратов: <br />по группе, международному названию и
-              торговому названию
-            </p>
+            <section class="route-copy">
+              <h2>Лекарства</h2>
+              <p>Поиск по названию или группе препаратов</p>
+            </section>
+
+            <img class="sec_icon" src="../media/svg/section.svg" alt="" />
           </section>
+        </router-link>
 
-          <img class="sec_icon" src="../media/svg/section.svg" alt="section" />
-        </section>
-      </router-link>
+        <router-link to="/Calculator" class="routes">
+          <section class="route">
+            <img class="icon" src="../media/svg/calculator.svg" alt="" />
 
-      <router-link to="/Calculator" class="routes">
-        <section class="route">
-          <img
-            class="icon"
-            src="../media/svg/calculator.svg"
-            alt="Калькулятор"
-          />
+            <section class="route-copy">
+              <h2>Калькулятор</h2>
+              <p>Расчёт дозы по весу и возрасту ребёнка</p>
+            </section>
 
-          <section>
-            <h2>Калькулятор</h2>
-            <p>Расчёт дозы по весу и возрасту ребёнка</p>
+            <img class="sec_icon" src="../media/svg/section.svg" alt="" />
           </section>
+        </router-link>
 
-          <img class="sec_icon" src="../media/svg/section.svg" alt="section" />
-        </section>
-      </router-link>
+        <router-link to="/train" class="routes">
+          <section class="route">
+            <img class="icon" src="../media/svg/dumbbell.svg" alt="" />
 
-      <router-link to="/train" class="routes">
-        <section class="route">
-          <img class="icon" src="../media/svg/dumbbell.svg" alt="Упражнения" />
+            <section class="route-copy">
+              <h2>Упражнения</h2>
+              <p>Тесты и клинические задачи</p>
+            </section>
 
-          <section>
-            <h2>Упражнения</h2>
-            <p>Тесты и клинические задачи</p>
+            <img class="sec_icon" src="../media/svg/section.svg" alt="" />
           </section>
+        </router-link>
+      </section>
+    </main>
 
-          <img class="sec_icon" src="../media/svg/section.svg" alt="section" />
-        </section>
-      </router-link>
-    </section>
-  </main>
+    <footer>
+      <h4>
+        Информация для медицинских специалистов. Не заменяет клиническое решение
+        врача.
+      </h4>
 
-  <footer>
-    <h4>
-      Этот справочник содержит информацию для медицинских специалистов. Данные
-      носят информационный характер и не заменяют клиническое решение врача.
-    </h4>
-
-    <section>
-      <router-link class="footer_url" to="/about">О справочнике</router-link>
-      <router-link class="footer_url" to="/contacts">Контакты</router-link>
-    </section>
-  </footer>
+      <section>
+        <router-link class="footer_url" to="/about">О справочнике</router-link>
+        <router-link class="footer_url" to="/contacts">Контакты</router-link>
+      </section>
+    </footer>
+  </div>
 </template>
 
 <style scoped>
-main {
-  width: 100%;
-  min-height: 26rem;
-  min-height: 70vh;
-  min-height: 70dvh;
+.home-page {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+.home-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem 0;
+  padding: 0.75rem 1rem;
 }
 
 .sections {
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
-  width: min(90%, 40rem);
-  margin: 0 auto 1rem;
+  gap: clamp(0.5rem, 1.5dvh, 0.875rem);
+  width: min(100%, 40rem);
+  margin: 0 auto;
   text-decoration: none;
 }
 
 .routes {
-  box-sizing: border-box;
   width: 100%;
-  min-height: 6.5rem;
+  min-height: 5.5rem;
   padding: 0.75rem;
-  border: 1px solid rgba(128, 128, 128, 0.4);
+  border: 1px solid #b8b8b8;
   border-radius: 1rem;
   text-decoration: none;
 }
 
 .route {
   width: 100%;
-  min-height: 4.875rem;
+  min-height: 4rem;
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.875rem;
 }
 
-.route > section {
+.route-copy {
   flex: 1;
   min-width: 0;
 }
 
-section > h2 {
+.route-copy > h2 {
   color: rgba(0, 0, 0, 0.8);
   margin: 0 0 0.25rem;
-  font-size: clamp(1.25rem, 5vw, 1.5rem);
+  font-size: clamp(1.375rem, 5vw, 1.5rem);
   line-height: 1.2;
   font-weight: 800;
 }
 
-section > p {
+.route-copy > p {
   margin: 0;
-  color: #555;
-  font-size: clamp(1rem, 4vw, 1.125rem);
-  line-height: 1.35;
+  color: #333;
+  font-size: clamp(1.0625rem, 4.2vw, 1.125rem);
+  line-height: 1.4;
 }
 
 .icon {
-  flex: 0 0 2.75rem;
-  width: 2.75rem;
-  height: 2.75rem;
+  flex: 0 0 3rem;
+  width: 3rem;
+  height: 3rem;
 }
 
 .sec_icon {
-  flex: 0 0 1rem;
-  width: 1rem;
-  height: 1rem;
+  flex: 0 0 1.25rem;
+  width: 1.25rem;
+  height: 1.25rem;
 }
 
 footer {
+  flex: 0 0 auto;
   border-top: 3px solid #0f766e;
-  padding: 0.75rem 1rem;
+  padding: 0.5rem 1rem;
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -146,20 +147,21 @@ footer {
 
 footer h4 {
   max-width: 48rem;
-  margin: 0 auto 0.75rem;
-  font-size: clamp(0.875rem, 3.5vw, 1rem);
-  line-height: 1.35;
-  color: #555;
+  margin: 0 auto 0.375rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: #444;
 }
 
 .footer_url {
   color: #0f766e;
   font-size: 1rem;
-  line-height: 1.5;
+  line-height: 1.4;
   text-decoration: none;
-  margin: 0.25rem 0.5rem;
-  padding: 0.35rem 0.5rem;
+  margin: 0.125rem 0.25rem;
+  padding: 0.375rem 0.5rem;
 }
+
 footer > section {
   width: 100%;
   display: flex;
@@ -168,30 +170,43 @@ footer > section {
 }
 
 @media (max-width: 360px) {
-  .sections {
-    width: 92%;
-    gap: 0.75rem;
-  }
-
   .routes {
-    min-height: 6rem;
     padding: 0.625rem;
   }
 
   .route {
-    gap: 0.5rem;
+    gap: 0.625rem;
   }
 
   .icon {
-    flex-basis: 2.25rem;
-    width: 2.25rem;
-    height: 2.25rem;
+    flex-basis: 2.75rem;
+    width: 2.75rem;
+    height: 2.75rem;
   }
 
   .sec_icon {
-    flex-basis: 0.75rem;
-    width: 0.75rem;
-    height: 0.75rem;
+    flex-basis: 1rem;
+    width: 1rem;
+    height: 1rem;
+  }
+}
+
+@media (max-height: 700px) {
+  .home-content {
+    padding-block: 0.5rem;
+  }
+
+  .sections {
+    gap: 0.5rem;
+  }
+
+  .routes {
+    min-height: 5rem;
+    padding-block: 0.5rem;
+  }
+
+  footer {
+    padding-block: 0.375rem;
   }
 }
 </style>

@@ -21,16 +21,17 @@ const title = computed(() => route.meta.title ?? 'Справочник педи�
       <h1 class="header_text">{{ title }}</h1>
     </nav>
   </header>
-  <main><RouterView /></main>
+  <main class="app-main" :class="{ 'app-main--home': route.path === '/' }">
+    <RouterView />
+  </main>
 </template>
 
 <style scoped>
 header {
   box-sizing: border-box;
   width: 100%;
-  min-height: 5rem;
-  min-height: clamp(5rem, 12dvh, 6.5rem);
-  padding: 0.75rem clamp(1rem, 4vw, 1.5rem);
+  flex: 0 0 clamp(4.5rem, 11dvh, 5.75rem);
+  padding: 0.5rem clamp(1rem, 4vw, 1.5rem);
   background-color: #0f766e;
   display: flex;
   align-items: center;
@@ -50,7 +51,7 @@ nav > a {
 }
 
 nav > h1 {
-  font-size: clamp(1.25rem, 5vw, 1.75rem);
+  font-size: clamp(1.25rem, 5vw, 1.625rem);
   line-height: 1.2;
   color: white;
   min-width: 0;
@@ -81,8 +82,18 @@ nav > h1 {
 
 main {
   width: 100%;
-  min-height: calc(100vh - 5rem);
-  min-height: calc(100dvh - 5rem);
+}
+
+.app-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+}
+
+.app-main--home {
+  overflow: hidden;
 }
 </style>
 
